@@ -15,12 +15,13 @@ const isPilot=paymentEnvironment==='pilot';
 const pilotUsers=String(import.meta.env.VITE_ELETRIPRO_PILOT_USER_IDS||'').split(',').map(x=>x.trim());
 const pilotPlan=String(import.meta.env.VITE_ELETRIPRO_PILOT_PLAN_ID||'');
 const pilotPrice=Number(import.meta.env.VITE_ELETRIPRO_PILOT_PRICE_CENTS);
-const publicKey=undefined;
+// Chave publicável apenas; nunca inserir access token de produção no frontend.
+const publicKey=String(import.meta.env.VITE_MERCADOPAGO_PROD_PUBLIC_KEY || "").trim();
 
 function PixSymbol(){return <img className="ep-pay-icon ep-pix-brand" src="/pix-logo.png" alt="" aria-hidden="true"/>}
 // A chave de idempotência pertence a uma tentativa com preço e prazo definidos.
 // Alterar o preço do plano nunca deve reutilizar a chave de uma cobrança anterior.
-function keyFor(userId:string,planId:string,method:string,priceCents:number,billingMonths:number){return `eletripro-orders-${isCommercial?"pilot":paymentEnvironment}-checkout-v4:${userId}:${planId}:${method}:${priceCents}:${billingMonths}`}
+function keyFor(userId:string,planId:string,method:string,priceCents:number,billingMonths:number){return `eletripro-orders-${isCommercial?"commercial":paymentEnvironment}-checkout-v4:${userId}:${planId}:${method}:${priceCents}:${billingMonths}`}
 function getKey(storageKey:string){let key=sessionStorage.getItem(storageKey);if(!key){key=crypto.randomUUID();sessionStorage.setItem(storageKey,key)}return key}
 function clearKey(storageKey:string){sessionStorage.removeItem(storageKey)}
 async function invoke(name:string,body:Record<string,unknown>):Promise<Result>{
