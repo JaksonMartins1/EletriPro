@@ -266,6 +266,11 @@ function estimateCircuitRoute(links:CircuitLoadLink[],rooms:SavedEnvironment[]){
  for(const id of unique){const room=rooms.find(x=>x.id===id);if(!room)return null;const w=Number(room.data?.width),l=Number(room.data?.length);if(!(w>0&&l>0))return null;sum+=Math.max(w,l)}
  return Math.ceil(sum*10)/10;
 }
+// Preferência de orçamento para circuitos terminais de 4 mm², condicionada a Ib ≤ In ≤ Iz.
+function terminalBreakerRating(ratings:number[],section:number,ib:number,iz:number,minimum=0){
+ const compatible=(n:number)=>n>=minimum&&n>=ib-1e-9&&n<=iz+1e-9;
+ return section===4&&ratings.includes(32)&&compatible(32)?32:ratings.find(compatible);
+}
 function previewRoomSizing(kind:string,va:number,length:number,settings:InstallationSettings,title:string){
  const voltage=Number(settings.voltage),pf=Number(settings.powerFactor),group=grouping5410[settings.groupMode]?.[settings.groupCount],temp=temperature5410[settings.conductorInsulation]?.[settings.temperature];
  const supported=Boolean(ampacity5410[settings.conductorInsulation]?.[settings.conductorMaterial]?.[settings.method]?.['2'])&&group!==undefined&&temp!==undefined&&(settings.groupMode==='bundle'||(settings.method==='C'&&settings.groupMode==='singleLayer'));
@@ -278,7 +283,7 @@ function previewRoomSizing(kind:string,va:number,length:number,settings:Installa
   const size=Number(sizeStr);if(size<minSize)continue;
   const iz=Number(iz0)*group*temp;const drop=2*rhoOperating*length*current*pf/size/voltage*100;
   const minBreaker=kind==='lighting'?10:kind==='tug'&&kitchen?20:(kind==='tug'||kind==='tue')?16:6;
-  const breaker=breakerRatings.find(x=>x>=minBreaker&&x>=current-1e-9&&x<=iz+1e-9);
+  const breaker=terminalBreakerRating(breakerRatings,size,current,iz,minBreaker);
   if(iz>=current&&breaker!==undefined)return {current,selectedSection:size,corrected:iz,drop:drop*voltage/100,pct:drop,breaker,curve:kind==='lighting'||kind==='tug'?'C':/chuveiro|torneira el[eé]trica|aquecedor resistivo|resist[eê]ncia/i.test(title)?'B':null};
  }
  return null;
@@ -553,12 +558,12 @@ function CircuitSizing({settings,clientId,userId}:{settings:InstallationSettings
  const coordinated=candidates.map(x=>({
    ...x,
    breaker:x.ampacityOk&&x.dropOk&&current!==null
-     ?(breakerRatings.find(inom=>inom>=minBreaker(x.size)&&inom>=current-1e-9&&inom<=x.iz+1e-9)??null)
+     ?(terminalBreakerRating(breakerRatings,x.size,current,x.iz,minBreaker(x.size))??null)
      :null
  })).find(x=>x.breaker!==null)??null;
  const decisionSteps=candidates.filter(x=>coordinated?x.size<=coordinated.size:(electricalCandidate?x.size<=electricalCandidate.size: false)).map(x=>{
    const inRating=x.ampacityOk&&x.dropOk&&current!==null
-     ?(breakerRatings.find(inom=>inom>=minBreaker(x.size)&&inom>=current-1e-9&&inom<=x.iz+1e-9)??null):null;
+     ?(terminalBreakerRating(breakerRatings,x.size,current,x.iz,minBreaker(x.size))??null):null;
    const reason=!x.ampacityOk?'Capacidade de corrente insuficiente':inRating===null?'Sem disjuntor compatível na lista':'Atende à capacidade de corrente e coordenação preliminar';
    return {...x,inRating,reason};
  });
@@ -1698,7 +1703,7 @@ function maintenanceCircuitSizing(c:MaintenanceCircuit,existingVoltage:string,mi
  const length=Number(c.length),dropLimit=4;
  const choices=Object.entries(table).map(([section,base])=>({section:Number(section),iz:base*ft*fg})).filter(x=>x.section>=minSection).sort((a,b)=>a.section-b.section);
  const valid=choices.map(x=>{
-  const breaker=maintenanceBreakerRatings.find(n=>n>=ib-1e-9&&n<=x.iz+1e-9);
+  const breaker=terminalBreakerRating(maintenanceBreakerRatings,x.section,ib,x.iz);
   // Estimativa resistiva, cobre 0,0225 ohm.mm²/m a quente, ida e volta monofásica.
   const drop=length>0?100*(2*length*ib*0.0225/x.section)/voltage:null;
   return {...x,breaker,drop,valid:breaker!==undefined&&(drop===null||drop<=dropLimit)};
