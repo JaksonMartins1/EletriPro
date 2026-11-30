@@ -7,7 +7,7 @@
 .auth-card select:focus-visible{outline:2px solid #ddd;outline-offset:3px}
 @media(max-width:380px){.address-pair{grid-template-columns:1fr}.address-city-state{grid-template-columns:minmax(0,1.5fr) minmax(90px,1fr)}}
 
-/* EletriPro v0.5 — empresa no cabeçalho, menu compacto e perfil responsivo */
+/* AjudaElétrica v0.5 — empresa no cabeçalho, menu compacto e perfil responsivo */
 .account-wrap{position:relative;min-width:0}.account-trigger{display:flex;align-items:center;gap:10px;border:1px solid #34353b;background:#191a1e;color:#f5f5f5;border-radius:999px;padding:5px 9px 5px 5px;max-width:290px;min-height:42px}.company-avatar{width:32px;height:32px;border-radius:50%;background:#303136;display:grid;place-items:center;flex-shrink:0;overflow:hidden}.company-avatar img{width:100%;height:100%;object-fit:cover}.company-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.account-dropdown{position:absolute;right:0;top:calc(100% + 9px);z-index:30;min-width:190px;background:#202126;border:1px solid #393a40;border-radius:12px;padding:6px;box-shadow:0 14px 35px #0009}.account-dropdown button{display:block;width:100%;text-align:left;background:transparent;color:#f4f4f5;border:0;border-radius:7px;padding:11px 12px}.account-dropdown button:hover{background:#34353b}.profile-form{max-width:720px}.profile-form h2{margin-bottom:0}.profile-form input:disabled{color:#a1a1aa}.form select,.auth-card select{background:#111215;color:#fff;border:1px solid #3a3b40;border-radius:9px;padding:12px 13px;width:100%;min-height:44px}@media(max-width:720px){.account-trigger{max-width:185px}.company-name{max-width:105px}.topbar{gap:8px}.top-brand{margin-right:auto}}@media(max-width:390px){.company-name{display:none}.account-trigger{padding-right:7px}.account-trigger svg:last-child{width:13px}}
 
 /* v0.6 — calculadora preliminar */
@@ -16,7 +16,7 @@
 /* v0.7: campos de dimensionamento */
 .sizing-form h3{font-size:14px;margin:8px 0 0;padding-top:12px;border-top:1px solid #35363b}.sizing-form .panel-heading h2{margin:0}.sizing-form .panel-heading{margin-bottom:12px}.sizing-results .sizing-metric small{display:block;margin-top:5px}.sizing-form input::placeholder{color:#777983}
 
-/* EletriPro v0.7.24 — Interface unificada e janelas de edição */
+/* AjudaElétrica v0.7.24 — Interface unificada e janelas de edição */
 :root{color-scheme:dark;--surface:#191b20;--surface-raised:#22252b;--border-soft:#343841;--muted:#a5a9b4}
 html{scroll-behavior:smooth}body{background:#0d0f13}button,select,input,textarea{transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button:not(:disabled):hover{filter:brightness(1.08)}button:not(:disabled):active{transform:translateY(1px)}
@@ -48,7 +48,7 @@ select{appearance:auto;width:100%;cursor:pointer}textarea{width:100%;resize:vert
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,select,input,textarea{transition:none}}
 
 
-/* EletriPro v0.7.25 — Formulários exclusivamente em janelas */
+/* AjudaElétrica v0.7.25 — Formulários exclusivamente em janelas */
 .ep-total-highlight{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:20px 0;padding:22px 24px;border:1px solid #a67c13;border-radius:16px;background:linear-gradient(115deg,#312914,#1d2025)}
 .ep-total-highlight span{font-size:14px;font-weight:700;color:#f1d891}
 .ep-total-highlight strong{font-size:clamp(24px,4vw,34px);color:#facc15;letter-spacing:-.035em}
@@ -153,7 +153,7 @@ select{appearance:auto;width:100%;cursor:pointer}textarea{width:100%;resize:vert
 @media(max-width:650px){.ep-panel-circuit{grid-template-columns:auto minmax(0,1fr)}.ep-panel-circuit label{grid-column:2;max-width:100%}.ep-panel-circuit-info small{overflow-wrap:anywhere}}
 
 .ep-report-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:16px 0}.ep-report-options label{display:flex;align-items:center;gap:8px}
-/* Administração EletriPro */
+/* Administraçãa AjudaElétrica */
 .ep-admin-toolbar,.ep-admin-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ep-admin-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}.ep-admin-cards .panel{margin:0}.ep-admin-cards h2{margin:8px 0 0}.ep-admin-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.ep-admin-bars{display:flex;align-items:flex-end;gap:12px;min-height:190px;padding:12px 0}.ep-admin-bar-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;font-size:11px}.ep-admin-bar-item>div{width:70%;background:var(--accent,#777);border-radius:5px 5px 0 0}.ep-admin-bar-item span{font-size:10px;overflow-wrap:anywhere;text-align:center}.ep-admin-table{overflow-x:auto}.ep-admin-table table{width:100%;border-collapse:collapse}.ep-admin-table th,.ep-admin-table td{padding:10px;text-align:left;border-bottom:1px solid #8884;vertical-align:middle}.ep-admin-table input,.ep-admin-table select{min-width:120px}.ep-admin-plan{padding:12px 0;border-bottom:1px solid #8884}
 /* Assinaturas */
 .ep-sub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;width:100%;margin:20px 0}.ep-sub-card{border:1px solid var(--border,#d7d7d7);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.ep-sub-card h3,.ep-sub-card p{margin:0}.ep-sub-card strong{font-size:1.6rem}.ep-sub-card button{margin-top:auto}.ep-sub-status{width:100%;padding:16px;border:1px solid var(--border,#ddd);border-radius:12px;text-align:left}.ep-sub-status p{margin:8px 0 0}
@@ -173,7 +173,7 @@ select{appearance:auto;width:100%;cursor:pointer}textarea{width:100%;resize:vert
 @media(max-width:520px){.ep-checkout-modal{padding:15px}.ep-checkout-two{grid-template-columns:1fr}}
 
 
-/* EletriPro — checkout v2: legibilidade e campos seguros padronizados */
+/* AjudaElétrica — checkout v2: legibilidade e campos seguros padronizados */
 .ep-checkout-backdrop{padding:16px;background:rgba(5,8,14,.78);backdrop-filter:blur(5px)}
 .ep-checkout-modal{--ep-pay-bg:#171b23;--ep-pay-field:#222834;--ep-pay-border:#465062;--ep-pay-muted:#bfc7d5;--ep-pay-text:#f7f9fc;position:relative;width:min(100%,580px);max-height:min(92dvh,850px);overflow-y:auto;overscroll-behavior:contain;background:var(--ep-pay-bg)!important;color:var(--ep-pay-text)!important;border:1px solid #3b4554;border-radius:18px;padding:26px;box-shadow:0 26px 90px rgba(0,0,0,.55);font-size:14px;line-height:1.45;color-scheme:dark}
 .ep-checkout-modal *, .ep-checkout-modal *::before,.ep-checkout-modal *::after{box-sizing:border-box}
@@ -291,7 +291,7 @@ select{appearance:auto;width:100%;cursor:pointer}textarea{width:100%;resize:vert
 .maintenance-price-table tfoot th{font-weight:700}
 .maintenance-price-table tfoot th:first-child{text-align:right}
 
-/* EletriPro — Experiência profissional 2026: painel e navegação */
+/* AjudaElétrica — Experiência profissional 2026: painel e navegação */
 .app{--ep-bg:#0c1017;--ep-panel:#171e29;--ep-border:#2b3544;--ep-text:#f2f5f9;background:var(--ep-bg)}
 .app aside{background:#111822;border-right-color:#273344;gap:18px}
 .app .sidebar-head{padding:3px 6px 15px;border-bottom:1px solid #293344}
@@ -389,7 +389,7 @@ select{appearance:auto;width:100%;cursor:pointer}textarea{width:100%;resize:vert
 .ep-client-modal{width:min(100%,600px);max-height:90vh;overflow:auto;}
 .ep-client-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 
-/* Identidade visual EletriPro — camada de apresentação, sem mudanças de regras. */
+/* Identidade visual AjudaElétrica — camada de apresentação, sem mudanças de regras. */
 :root{background:#101318;--surface:#1b1f27;--surface-raised:#232831;--border-soft:#383e48;--muted:#a5abb5;--bg:#101318;--panel:#1b1f27;--line:#383e48}
 .app{--ep-bg:#101318;--ep-panel:#1b1f27;--ep-border:#383e48;--ep-text:#f5f5f5;--ui-gold:#ffbf00;background:#101318;color:#f5f5f5}
 .app aside{background:#11151b;border-right:1px solid #383e48;padding:22px 12px;gap:20px}
@@ -671,3 +671,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.
 .ep-status-slim[data-tone=amber]{--status-ink:#eab74b}.ep-status-slim[data-tone=blue]{--status-ink:#60a5fa}.ep-status-slim[data-tone=green]{--status-ink:#4ade80}.ep-status-slim[data-tone=red]{--status-ink:#f87171}.ep-status-slim[data-tone=purple]{--status-ink:#b7a0fa}
 .app .ep-customer-actions button.ep-project-status[data-status]{display:inline-flex;align-items:center;justify-content:flex-start;min-height:32px;height:auto;width:fit-content;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;box-shadow:none;flex:none}
 .app .ep-customer-actions button.ep-project-status[data-status]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* AjudaElétrica: marca segue a personalização do usuário. */
+.brand,.top-brand{color:#fff}.brand .ep-brand-pro,.top-brand .ep-brand-pro{color:var(--accent,#ffbf00)}.app .brand svg,.app .top-brand svg{color:var(--accent,#ffbf00);fill:var(--accent,#ffbf00)}.ep-brand-word{white-space:nowrap}.app .top-brand{font-size:clamp(14px,3.8vw,19px);gap:5px;flex-shrink:0}.app .top-brand svg{flex-shrink:0}

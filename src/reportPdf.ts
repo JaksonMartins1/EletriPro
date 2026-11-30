@@ -1,4 +1,4 @@
-// EletriPro: exportação PDF local, sem serviços externos nem janela de impressão.
+// AjudaElétrica: exportação PDF local, sem serviços externos nem janela de impressão.
 export type ReportSection={title:string;headers:string[];rows:(string|number|null|undefined)[][];kind?:'materials'|'normal'};
 export type ReportDocument={title?:string;company:string;logo?:string;accent?:string;client:string;phone?:string;email?:string;address?:string;sections:ReportSection[];total?:string};
 const txt=(v:unknown)=>v===null||v===undefined||v===''?'—':String(v);
@@ -28,10 +28,12 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
  const headingX=left+(logo?130:0);
  // Títulos e nomes comerciais extensos devem permanecer dentro da página.
  const headingWidth=left+contentW-headingX;
- const companyLines=wrap(doc.company||'EletriPro',headingWidth,28);
+ const companyLines=wrap(doc.company||'AjudaElétrica',headingWidth,28);
  const titleLines=wrap(doc.title||'Relatório técnico de instalação elétrica',headingWidth,20);
  let headingY=top+34;
- for(const item of companyLines){text(item,headingX,headingY,28,true);headingY+=34}
+ if((doc.company||'AjudaElétrica')==='AjudaElétrica'){
+  font(28,true);ctx.textAlign='left';ctx.fillStyle='#17212e';ctx.fillText('Ajuda',headingX,headingY);const brandOffset=ctx.measureText('Ajuda').width;ctx.fillStyle=accent;ctx.fillText('Elétrica',headingX+brandOffset,headingY);headingY+=34;
+ }else{for(const item of companyLines){text(item,headingX,headingY,28,true);headingY+=34}}
  headingY+=3;
  for(const item of titleLines){text(item,headingX,headingY,20);headingY+=26}
  y=Math.max(top+115,headingY+18);ctx.strokeStyle=accent;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+contentW,y);ctx.stroke();y+=36;
@@ -84,7 +86,7 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
   }
  }
  if(doc.total){ensure(66);y+=18;ctx.fillStyle=accent;ctx.globalAlpha=.09;ctx.fillRect(left,y,contentW,53);ctx.globalAlpha=1;text('TOTAL DO ORÇAMENTO',left+16,y+33,15,true);text(doc.total,left+contentW-16,y+35,23,true,'right');y+=55}
- const disclaimer=wrap('Documento gerado com base nos dados cadastrados na EletriPro. Confira os cálculos e as condições reais de instalação. Não substitui projeto assinado ou ART.',contentW,14);
+ const disclaimer=wrap('Documento gerado com base nos dados cadastrados na AjudaElétrica. Confira os cálculos e as condições reais de instalação. Não substitui projeto assinado ou ART.',contentW,14);
  ensure(42+23+disclaimer.length*19);y+=42;line(left,y,left+contentW,y);y+=23;
  for(const l of disclaimer){text(l,left,y,14);y+=19}
  canvases.forEach((c,i)=>{const cctx=c.getContext('2d')!;cctx.fillStyle='#64748b';cctx.font='14px Arial';cctx.textAlign='right';cctx.fillText(`${i+1} / ${canvases.length}`,a4.w-right,a4.h-35)});
