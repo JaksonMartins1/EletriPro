@@ -1863,7 +1863,20 @@ function TechnicalReport({client,userId,professional,logo,accent,settings,mainte
    const chosen=(maintenanceMode?[...consolidateMaterialRows(maintenanceMaterials.filter(m=>m.item_type!=='labor')),...maintenanceMaterials.filter(m=>m.item_type==='labor')]:savedRows).filter(m=>Number(m.quantity)>0&&(m.item_type==='labor'?options.labor:options.materials));
    for(const kind of ['material','labor'] as const){if(!(kind==='labor'?options.labor:options.materials))continue;const rows=chosen.filter(m=>kind==='labor'?m.item_type==='labor':m.item_type!=='labor');if(!rows.length)continue;const show=maintenanceMode?(kind==='labor'?laborValues:materialValues):options.values;const missing=maintenanceMode&&kind==='material'&&rows.some(m=>!(m.unit_price>0));const data=rows.map(m=>[m.description,reportNum(m.quantity),m.unit,...(show?[maintenanceMode&&kind==='material'&&!(m.unit_price>0)?'Sem valor cadastrado':moneyBR(m.unit_price),maintenanceMode&&kind==='material'&&!(m.unit_price>0)?'—':moneyBR(rowTotal(m))]:[])]);if(show)data.push([missing?'Total parcial':'Total','','','',moneyBR(rows.reduce((sum,m)=>sum+rowTotal(m),0))]);add(kind==='labor'?'Mão de obra':'Lista de materiais',['Descrição','Quantidade','Unidade',...(show?['Preço unitário','Subtotal']:[])],data,'materials');}
    if(maintenanceMode&&options.materials){const pending=maintenance.circuits.filter(c=>c.changeCables&&(!(Number(c.length)>0)||!(Number(c.proposedSection)>0)||![c.phaseConductors??'1',c.neutralConductors??'1',c.earthConductors??'1'].some(v=>Number(v)>0)));if(pending.length)add('Pendências de quantitativos',['Circuito','Dados faltantes'],pending.map(c=>[c.name,'Informe comprimento, seção proposta e quantidade de condutores por tipo']));}
-   const total=(maintenanceMode?((!options.materials||materialValues)&&(!options.labor||laborValues)&&!chosen.some(m=>m.item_type!=='labor'&&!(m.unit_price>0))):options.values)&&(options.materials||options.labor)?moneyBR(chosen.reduce((sum,m)=>sum+(Number(m.quantity)||0)*(Number(m.unit_price)||0),0)):undefined;
+   if(maintenanceMode&&chosen.length>0){
+    const visibleRows=chosen.filter(m=>m.item_type==='labor'?laborValues:materialValues);
+    if(visibleRows.length>0){
+     const materials=visibleRows.filter(m=>m.item_type!=='labor');
+     const labor=visibleRows.filter(m=>m.item_type==='labor');
+     const partial=visibleRows.length!==chosen.length||!options.materials||!options.labor||materials.some(m=>!(m.unit_price>0));
+     const summary:(string|number|null|undefined)[][]=[];
+     if(materials.length)summary.push(['Materiais',moneyBR(materials.reduce((sum,m)=>sum+rowTotal(m),0))]);
+     if(labor.length)summary.push(['Mão de obra',moneyBR(labor.reduce((sum,m)=>sum+rowTotal(m),0))]);
+     summary.push([partial?'Valor total parcial':'Valor total da manutenção',moneyBR(visibleRows.reduce((sum,m)=>sum+rowTotal(m),0))]);
+     add('Resumo financeiro',['Descrição','Valor'],summary);
+    }
+   }
+   const total=!maintenanceMode&&options.values&&(options.materials||options.labor)?moneyBR(chosen.reduce((sum,m)=>sum+rowTotal(m),0)):undefined;
    await downloadTechnicalPdf({title:options.labor&&options.values&&!options.materials&&!options.maintenanceSurvey&&!options.installation&&!options.environments&&!options.circuits&&!options.distribution&&!options.feeder&&!options.maintenanceProposal?'Orçamento de mão de obra':undefined,company:professional||'EletriPro',logo,accent,client:client.name,phone:client.phone||'',email:client.email||'',address:client.location||undefined,sections,total},`EletriPro-Relatorio-${client.name.replace(/[^a-zA-Z0-9À-ÿ_-]+/g,'-')}.pdf`);
   }catch(e:any){setError(e?.message||'Falha ao gerar o PDF. Confira os dados e tente novamente.')}finally{setBusy(false)}
  };
