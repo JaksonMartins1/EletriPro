@@ -594,3 +594,37 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.
 .ep-review-item{display:grid;gap:6px;padding:12px;border-bottom:1px solid currentColor;overflow-wrap:anywhere;min-width:0}.ep-review-item small{opacity:.8}.ep-referral-user .ep-referral-stats{grid-template-columns:repeat(2,minmax(0,1fr));flex-wrap:wrap}.ep-referral-user .ep-referral-stats>div{min-width:0}.ep-referral-admin .ep-referral-actions{flex-wrap:wrap;gap:8px}
 
 .ep-referral-quote{display:grid;gap:5px;padding:12px;border:1px solid currentColor;border-radius:10px;margin:8px 0;font-size:.9rem;overflow-wrap:anywhere}.ep-referral-quote small{opacity:.8}.ep-referral-quote strong{font-size:1.1rem}
+
+/* Mobile first: layout sem rolagem lateral, mantendo o desktop e a impressão. */
+@media screen and (max-width:720px){
+ .app,.main-wrap,.content,.panel,.form,.sizing-layout,.sizing-form,.sizing-results{min-width:0;max-width:100%;box-sizing:border-box}
+ .app .content{padding-inline:12px;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+ .app :where(div,section,article,header,footer,form,label){min-width:0;box-sizing:border-box}
+ .app :where(h1,h2,h3,p,span,strong,small,label,td,th){overflow-wrap:anywhere}
+ .app :where(input:not([type=checkbox]):not([type=radio]),select,textarea){min-width:0!important;max-width:100%;font-size:16px!important;box-sizing:border-box}
+ .app :where(button){max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+ .app :where(.panel-heading,.page-heading,.actions,.ep-admin-toolbar,.ep-materials-toolbar,.ep-customer-actions,.ep-circuit-actions,.ep-summary-actions,.ep-maint-step-actions,.ep-material-actions,.ep-infra-actions,.ep-editor-heading,.ep-form-footer,.ep-budget-footer,.ep-modal-actions){flex-wrap:wrap;min-width:0;gap:8px}
+ .app :where(.actions,.ep-customer-actions,.ep-circuit-actions,.ep-summary-actions,.ep-maint-step-actions,.ep-material-actions,.ep-infra-actions,.ep-form-footer,.ep-budget-footer,.ep-modal-actions)>button{flex:1 1 120px;min-width:0!important;width:auto!important}
+ .app :where(.two,.sizing-layout,.ep-circuit-grid,.ep-item-grid,.ep-replace-grid,.ep-admin-charts,.ep-material-budget-layout,.ep-profile-brand,.address-pair,.address-city-state){grid-template-columns:minmax(0,1fr)!important}
+ .app .ep-mobile-bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:2px;padding-inline:4px}
+ .app .ep-mobile-bottom-nav button{min-width:0;width:100%;min-height:56px;padding:4px 1px;font-size:clamp(8px,2.4vw,11px);white-space:normal;overflow-wrap:normal;line-height:1.1}
+ .app .ep-mobile-bottom-nav button svg{width:20px;height:20px;flex-shrink:0}
+ .app .ep-maint-editor .ep-maint-step-tabs,.app .ep-project-workspace .ep-work-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .app .ep-work-compact .ep-work-tabs{flex-wrap:wrap}
+ .app .ep-work-tabs button,.app .ep-maint-step-tabs button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ .app :where(.ep-admin-table,.ep-sub-history-scroll,.maintenance-price-scroll){overflow:visible;max-width:100%;min-width:0}
+ table:has(td[data-label]){display:block;width:100%!important;min-width:0!important;max-width:100%;border-collapse:separate}
+ table:has(td[data-label]) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table:has(td[data-label]) tbody,table:has(td[data-label]) tfoot{display:block;width:100%}
+ table:has(td[data-label]) tr{display:block;border:1px solid var(--line,#383e48);border-radius:10px;margin:8px 0;padding:8px;min-width:0}
+ table:has(td[data-label]) td,table:has(td[data-label]) tfoot th{display:block;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;padding:6px!important;min-width:0;max-width:100%;border:0}
+ table:has(td[data-label]) td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted,#a4aab5);margin-bottom:3px}
+ table:has(td[data-label]) td :is(input,select,button){max-width:100%;min-width:0!important}
+ .ep-modal-backdrop,.ep-checkout-backdrop,.ep-terms-backdrop{padding:8px;box-sizing:border-box}
+ .ep-modal-backdrop>*,.ep-checkout-modal,.ep-terms-dialog{max-width:100%;min-width:0;max-height:calc(100dvh - 16px);box-sizing:border-box}
+ .app .ep-sub-compact .ep-sub-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .app .ep-sub-compact .ep-sub-card .primary{grid-column:1/-1;width:100%}
+ .app .ep-sub-compact .ep-sub-equivalent{white-space:normal}
+ .app .ep-calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .app :where(img,canvas,iframe){max-width:100%}
+}
