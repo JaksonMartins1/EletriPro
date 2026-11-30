@@ -659,3 +659,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.
 .app button.ep-maint-list-card[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .ep-maint-list-icon{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:10px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent)}
 .ep-maint-list-info{display:grid;gap:4px;flex:1;min-width:0}.ep-maint-list-info strong{font-size:14px}.ep-maint-list-info small{display:flex;align-items:center;gap:4px;font-size:12px;opacity:.8;flex-wrap:wrap}.ep-maint-status{font-size:11px;justify-self:start;border:1px solid currentColor;border-radius:20px;padding:2px 7px}
+
+/* Indicador compacto de aprovacao, mantendo a acao de editar status. */
+.app .ep-customer-actions button.ep-project-status[data-status=awaiting]{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;min-height:28px;height:auto;width:fit-content;padding:4px 8px;font-size:11px;font-weight:600;line-height:1.35;border:1px solid transparent;border-radius:7px;background:rgba(234,183,75,.10);color:#eab74b;box-shadow:none;flex:none}
+.app .ep-customer-actions button.ep-project-status[data-status=awaiting] svg{width:13px;height:13px;flex-shrink:0}
+.app .ep-customer-actions button.ep-project-status[data-status=awaiting]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Indicadores de status unificados; controles de edição permanecem nativos. */
+.app .ep-status-slim{display:inline-flex;align-items:center;gap:5px;width:fit-content;max-width:100%;vertical-align:middle;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:600;line-height:1.35;color:var(--status-ink,#a5abb5);background:color-mix(in srgb,var(--status-ink,#a5abb5) 12%,transparent);white-space:normal;text-align:left;opacity:1}
+.app .ep-status-slim svg{width:13px;height:13px;flex-shrink:0;color:inherit}
+.ep-status-slim[data-tone=amber]{--status-ink:#eab74b}.ep-status-slim[data-tone=blue]{--status-ink:#60a5fa}.ep-status-slim[data-tone=green]{--status-ink:#4ade80}.ep-status-slim[data-tone=red]{--status-ink:#f87171}.ep-status-slim[data-tone=purple]{--status-ink:#b7a0fa}
+.app .ep-customer-actions button.ep-project-status[data-status]{display:inline-flex;align-items:center;justify-content:flex-start;min-height:32px;height:auto;width:fit-content;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;box-shadow:none;flex:none}
+.app .ep-customer-actions button.ep-project-status[data-status]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
