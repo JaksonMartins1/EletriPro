@@ -717,3 +717,24 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.
 .ep-checkout-modal[data-compact-checkout] .ep-checkout-content label{gap:3px}
 .ep-checkout-modal[data-compact-checkout] .ep-checkout-content button.primary{margin-top:2px}
 @media(min-width:521px){.ep-checkout-modal[data-compact-checkout] .ep-checkout-head{top:-20px}}
+
+/* Assinatura: lista compacta, inclusive no celular. */
+.app .subscription.ep-sub-compact{gap:14px;padding:8px 0;}
+.app .ep-sub-compact .ep-sub-header h2{font-size:20px;}
+.app .ep-sub-compact .ep-sub-status{border-color:var(--line,#353b45);background:var(--panel,#1b1f26);padding:12px;}
+.app .ep-sub-compact .ep-sub-grid{margin:0;gap:0;padding:0 12px;border:1px solid var(--line,#353b45);border-radius:14px;background:var(--panel,#1b1f26);}
+.app .ep-sub-compact .ep-sub-card{grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:14px 0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+.app .ep-sub-compact .ep-sub-card+.ep-sub-card{border-top:1px solid var(--line,#353b45);}
+.app .ep-sub-compact .ep-sub-card-info{gap:7px;}
+.app .ep-sub-compact .ep-sub-card h3{font-size:14px;}
+.app .ep-sub-compact .ep-sub-cost{border:0;padding:0;}
+.app .ep-sub-compact .ep-sub-price{font-size:16px;}
+.app .ep-sub-compact .ep-sub-equivalent{font-size:10px;white-space:nowrap;}
+.app .ep-sub-compact .ep-sub-card .primary{grid-column:auto;width:auto;min-height:44px;padding:7px 10px;font-size:12px;margin:0;}
+.app .ep-sub-compact .ep-sub-history{margin:0;padding:0;border:1px solid var(--line,#353b45);border-radius:12px;background:var(--panel,#1b1f26);}
+.app .ep-sub-compact .ep-sub-history-head{margin:0;gap:0;}
+.app .ep-sub-history-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:10px 12px;border:0;background:transparent;text-align:left;font-size:14px;}
+.ep-sub-history-toggle span{flex:1}.ep-sub-history-toggle svg:first-child{color:var(--accent)}.ep-sub-history-toggle svg.expanded{transform:rotate(180deg)}
+.app .ep-sub-refresh{margin:0 12px 10px;min-height:40px;font-size:12px;}
+.ep-sub-history>p,.ep-sub-history-scroll{margin:8px 12px;}
+@media(max-width:360px){.app .ep-sub-compact .ep-sub-grid{padding:0 8px}.app .ep-sub-compact .ep-sub-card{gap:6px}.app .ep-sub-compact .ep-sub-card-info>svg{display:none}.app .ep-sub-compact .ep-sub-price{font-size:14px}.app .ep-sub-compact .ep-sub-card .primary{padding:6px 8px}}
