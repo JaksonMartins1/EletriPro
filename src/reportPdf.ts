@@ -29,7 +29,7 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
  // Títulos e nomes comerciais extensos devem permanecer dentro da página.
  const headingWidth=left+contentW-headingX;
  const companyLines=wrap(doc.company||'AjudaElétrica',headingWidth,28);
- const titleLines=wrap(doc.title||'Relatório técnico de instalação elétrica',headingWidth,20);
+ const titleLines=doc.title?.trim()?wrap(doc.title,headingWidth,20):[];
  let headingY=top+34;
  if((doc.company||'AjudaElétrica')==='AjudaElétrica'){
   font(28,true);ctx.textAlign='left';ctx.fillStyle='#17212e';ctx.fillText('Ajuda',headingX,headingY);const brandOffset=ctx.measureText('Ajuda').width;ctx.fillStyle=accent;ctx.fillText('Elétrica',headingX+brandOffset,headingY);headingY+=34;
@@ -95,9 +95,6 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
   for(const note of noteLines){y+=21;text(note,left+16,y,15)}
  }
 
- const disclaimer=wrap('Documento gerado com base nos dados cadastrados na AjudaElétrica. Confira os cálculos e as condições reais de instalação. Não substitui projeto assinado ou ART.',contentW,15);
- ensure(42+23+disclaimer.length*19);y+=42;line(left,y,left+contentW,y);y+=23;
- for(const l of disclaimer){text(l,left,y,15);y+=19}
  canvases.forEach((c,i)=>{const cctx=c.getContext('2d')!;cctx.fillStyle='#64748b';cctx.font='14px Arial';cctx.textAlign='right';cctx.fillText(`${i+1} / ${canvases.length}`,a4.w-right,a4.h-35)});
  const images=await Promise.all(canvases.map(async c=>new Uint8Array(await (await fetch(c.toDataURL('image/jpeg',0.88))).arrayBuffer())));
  const objects:Uint8Array[]=[];const add=(s:string|Uint8Array)=>{objects.push(typeof s==='string'?bytes(s):s);return objects.length};

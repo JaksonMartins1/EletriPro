@@ -1880,7 +1880,7 @@ function TechnicalReport({client,userId,professional,logo,accent,settings,mainte
      ['Critério de demanda / observações',reportText(feeder?.notes)]
     ]:[['CELESC — carga instalada atual (kW)',Number.isFinite(currentCelesc.installedKW)?reportNum(currentCelesc.installedKW):'Indisponível — conferir dados'],['CELESC — categoria indicativa',currentCelesc.entry?.category||'Não determinada'],['Situação','Dimensionamento do alimentador ainda não cadastrado']]);
    }
-   const selectedMaintenance=maintenanceRecords(project?.installation).find(m=>m.id===maintenanceId);if(maintenanceMode&&!selectedMaintenance)throw new Error("Manutenção não encontrada");const maintenance=safeMaintenance(selectedMaintenance);if(maintenanceMode)sections.push({title:"Identificação da manutenção",headers:["Serviço","Status"],rows:[["Manutenção elétrica",maintenanceStatusLabels[maintenance.status]]]});
+   const selectedMaintenance=maintenanceRecords(project?.installation).find(m=>m.id===maintenanceId);if(maintenanceMode&&!selectedMaintenance)throw new Error("Manutenção não encontrada");const maintenance=safeMaintenance(selectedMaintenance);if(maintenanceMode)sections.push({title:"Identificação da manutenção",headers:["Serviço","Status","Data de realização"],rows:[["Manutenção elétrica",maintenanceStatusLabels[maintenance.status],maintenance.scheduledDate?maintenanceDateBR(maintenance.scheduledDate):"Não informada"]]});
    const feederCalc=(project?.installation?.feeder as {calculation?:Record<string,unknown>}|undefined)?.calculation;
    if(maintenanceMode&&options.maintenanceSurvey){sections.push(...maintenanceReportSections(maintenance,circuits,feederCalc));}
 
