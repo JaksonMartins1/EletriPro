@@ -1,6 +1,6 @@
 // AjudaElétrica: exportação PDF local, sem serviços externos nem janela de impressão.
 export type ReportSection={title:string;headers:string[];rows:(string|number|null|undefined)[][];kind?:'materials'|'normal'};
-export type ReportDocument={title?:string;company:string;logo?:string;accent?:string;client:string;phone?:string;email?:string;address?:string;sections:ReportSection[];total?:string};
+export type ReportDocument={title?:string;company:string;logo?:string;accent?:string;client:string;phone?:string;email?:string;address?:string;sections:ReportSection[];total?:string;totalNote?:string};
 const txt=(v:unknown)=>v===null||v===undefined||v===''?'—':String(v);
 const bytes=(s:string)=>new TextEncoder().encode(s);
 const concat=(parts:Uint8Array[])=>{const size=parts.reduce((n,p)=>n+p.length,0);const result=new Uint8Array(size);let at=0;for(const p of parts){result.set(p,at);at+=p.length}return result};
@@ -24,8 +24,8 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
  };
  start();
  const logo=await imageFrom(doc.logo||'');
- if(logo){const maxW=112,maxH=92,ratio=Math.min(maxW/logo.width,maxH/logo.height);try{ctx.drawImage(logo,left,top,logo.width*ratio,logo.height*ratio)}catch{/* logo inacessível por CORS */}}
- const headingX=left+(logo?130:0);
+ if(logo){const maxW=138,maxH=96,ratio=Math.min(maxW/logo.width,maxH/logo.height);try{ctx.drawImage(logo,left,top,logo.width*ratio,logo.height*ratio)}catch{/* logo inacessível por CORS */}}
+ const headingX=left+(logo?158:0);
  // Títulos e nomes comerciais extensos devem permanecer dentro da página.
  const headingWidth=left+contentW-headingX;
  const companyLines=wrap(doc.company||'AjudaElétrica',headingWidth,28);
@@ -40,7 +40,7 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
  // Dados do cliente podem ser extensos; nunca desenhar além da margem direita.
  const detail=(value:string,size:number,bold=false)=>{for(const item of wrap(value,contentW,size)){ensure(size+12);text(item,left,y,size,bold);y+=size+10}};
  detail('Cliente: '+doc.client,19,true);
- detail('Telefone: '+txt(doc.phone)+'   |   E-mail: '+txt(doc.email),16);
+ if(doc.phone?.trim()||doc.email?.trim())detail([doc.phone?.trim()?'Telefone: '+doc.phone.trim():'',doc.email?.trim()?'E-mail: '+doc.email.trim():''].filter(Boolean).join('   |   '),16);
  if(doc.address?.trim())detail('Endereço: '+doc.address.trim(),16);
  detail('Emissão: '+new Date().toLocaleDateString('pt-BR'),16);
  for(const section of doc.sections){
@@ -61,8 +61,9 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
   };
   header();
   if(!section.rows.length){text('Nenhum registro cadastrado',left+14,y+26,16);y+=42;continue}
-  for(const row of section.rows){
+  for(const [rowIndex,row] of section.rows.entries()){
    const values=row.map(txt);
+   const subtotal=material&&/^(total|subtotal)/i.test(values[0])&&rowIndex===section.rows.length-1;
    const fontSize=section.headers.length>=7?13:15;
    const lines=values.map((v,i)=>wrap(v,widths[i]-18,fontSize));
    let offset=0;
@@ -76,19 +77,27 @@ export async function downloadTechnicalPdf(doc:ReportDocument,filename:string){
     const h=Math.max(40,count*19+16);
     let x=left;
     for(let i=0;i<cols;i++){
-     ctx.strokeStyle='#cbd2da';ctx.strokeRect(x,y,widths[i],h);
-     const recommendation=section.headers[i]?.trim().toLowerCase()==='recomendação técnica';
-     lines[i].slice(offset,offset+count).forEach((ln,j)=>text(ln,recommendation?x+9:x+widths[i]/2,y+24+j*19,fontSize,false,recommendation?'left':'center'));
+     ctx.fillStyle=subtotal?'#e8edf2':rowIndex%2?'#f7f9fb':'#ffffff';ctx.fillRect(x,y,widths[i],h);ctx.strokeStyle='#cbd2da';ctx.strokeRect(x,y,widths[i],h);
+     const recommendation=section.headers[i]?.trim().toLowerCase()==='recomendação técnica'||(material&&section.headers[i]?.trim().toLowerCase()==='descrição');
+     lines[i].slice(offset,offset+count).forEach((ln,j)=>text(ln,recommendation?x+9:x+widths[i]/2,y+24+j*19,fontSize,subtotal,recommendation?'left':'center'));
      x+=widths[i];
     }
     y+=h;offset+=count;
    }
   }
  }
- if(doc.total){ensure(66);y+=18;ctx.fillStyle=accent;ctx.globalAlpha=.09;ctx.fillRect(left,y,contentW,53);ctx.globalAlpha=1;text('TOTAL DO ORÇAMENTO',left+16,y+33,15,true);text(doc.total,left+contentW-16,y+35,23,true,'right');y+=55}
- const disclaimer=wrap('Documento gerado com base nos dados cadastrados na AjudaElétrica. Confira os cálculos e as condições reais de instalação. Não substitui projeto assinado ou ART.',contentW,14);
+ if(doc.total){
+  const noteLines=doc.totalNote?wrap(doc.totalNote,contentW-32,15):[];
+  ensure(110+noteLines.length*21);y+=18;
+  ctx.fillStyle=accent;ctx.globalAlpha=.14;ctx.fillRect(left,y,contentW,82);ctx.globalAlpha=1;
+  ctx.fillStyle=accent;ctx.fillRect(left,y,7,82);
+  text('VALOR TOTAL',left+24,y+48,23,true);text(doc.total,left+contentW-24,y+52,36,true,'right');y+=82;
+  for(const note of noteLines){y+=21;text(note,left+16,y,15)}
+ }
+
+ const disclaimer=wrap('Documento gerado com base nos dados cadastrados na AjudaElétrica. Confira os cálculos e as condições reais de instalação. Não substitui projeto assinado ou ART.',contentW,15);
  ensure(42+23+disclaimer.length*19);y+=42;line(left,y,left+contentW,y);y+=23;
- for(const l of disclaimer){text(l,left,y,14);y+=19}
+ for(const l of disclaimer){text(l,left,y,15);y+=19}
  canvases.forEach((c,i)=>{const cctx=c.getContext('2d')!;cctx.fillStyle='#64748b';cctx.font='14px Arial';cctx.textAlign='right';cctx.fillText(`${i+1} / ${canvases.length}`,a4.w-right,a4.h-35)});
  const images=await Promise.all(canvases.map(async c=>new Uint8Array(await (await fetch(c.toDataURL('image/jpeg',0.88))).arrayBuffer())));
  const objects:Uint8Array[]=[];const add=(s:string|Uint8Array)=>{objects.push(typeof s==='string'?bytes(s):s);return objects.length};
