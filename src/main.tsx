@@ -1,4 +1,4 @@
-import Finance from './Finance';
+import Finance, {FinanceDashboard} from './Finance';
 import OnboardingTour from './OnboardingTour';
 import Support from './Support';
 import {SquarePen,Power,Headset} from 'lucide-react';
@@ -2367,7 +2367,7 @@ return <div className="app" style={{'--accent':accent} as React.CSSProperties}><
  <article><Wrench size={20}/><span>Manutenções ativas</span><strong>{servicesReady?maintenanceEntries.filter(({m})=>!['completed','cancelled'].includes(m.status)).length:'—'}</strong></article>
  <article><CalendarDays size={20}/><span>Agendados</span><strong>{servicesReady?agendaEvents.filter(e=>e.date>=localDay()).length:'—'}</strong></article>
  </div>
- <div className="ep-home-finance"><article><span>Ganhos no mês</span><strong>{servicesReady?brl(earningsMonth):'—'}</strong></article><article><span>Ganhos acumulados</span><strong>{servicesReady?brl(earningsTotal):'—'}</strong><button type="button" className="ep-home-detail" onClick={()=>setShowEarnings(true)} disabled={!servicesReady}>Ver histórico</button></article></div>
+ <FinanceDashboard key={session.user.id} owner={session.user.id} ready={servicesReady} income={finishedRows.filter(r=>Number(r.amount)>0).map(r=>({date:r.completed_at!,amount:Number(r.amount),description:'Recebimento de serviço'}))} onOpen={()=>navigate('Financeiro')}/>
  <article className="ep-home-block ep-home-upcoming"><div className="ep-home-block-head"><h2><CalendarDays size={18}/> Próximos atendimentos</h2><button type="button" className="ep-home-detail" onClick={()=>navigate('Agenda')}>Ver agenda <ChevronRight size={15}/></button></div>{!servicesReady?<p>Agenda indisponível ou em carregamento.</p>:agendaEvents.filter(e=>e.date>=localDay()).length===0?<p>Nenhum atendimento agendado.</p>:agendaEvents.filter(e=>e.date>=localDay()).slice(0,3).map(e=><div className="ep-home-line" key={e.kind+e.id+e.maintenanceId}><span className="ep-home-date">{maintenanceDateBR(e.date)}<small>{e.time||'Sem horário'}</small></span><div><strong>{clients.find(c=>c.id===e.id)?.name||'Cliente'}</strong><small>{e.kind==='project'?'Projeto':'Manutenção'} · <SlimStatus label={e.status}/></small></div></div>)}</article>
  </section>}
 {tab==='Agenda'&&<section className="panel ep-calendar-panel ep-agenda-modern"><div className="panel-heading ep-agenda-heading"><div><h2>Agenda de serviços</h2><p>Organize seus atendimentos</p></div><button type="button" className="outline ep-agenda-icon" aria-label="Atualizar agenda" title="Atualizar agenda" onClick={()=>void loadWorkflows()}><RefreshCw size={18}/></button><button className="outline" onClick={()=>{setCalendarMonth(localDay().slice(0,7));setAgendaDay(localDay())}}>Hoje</button></div>
